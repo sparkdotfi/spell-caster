@@ -20,7 +20,7 @@ export function prepareSlackNotification(results: ForkAndExecuteSpellReturn[], c
 
 function spellSection(result: ForkAndExecuteSpellReturn): ContentBlock[] {
   return [
-    templating.text(`- ${result.spellName} |`),
+    templating.text(`- ${result.spellName}${result.setupFilePath ? ' (executed with setup)' : ''} |`),
     templating.link(result.appUrl, 'App URL'),
     templating.text('|'),
     templating.link(result.forkRpc, 'RPC URL'),
