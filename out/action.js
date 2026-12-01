@@ -141926,7 +141926,7 @@ async function deployContract2({
   from,
   cwd
 }) {
-  const result = await $2`forge create  --broadcast --rpc-url ${rpc} --from ${from} ${contractName} --unlocked --json`.cwd(cwd).json();
+  const result = await $2`forge create  --broadcast --rpc-url ${rpc} --from ${from} ${contractName} --unlocked --json`.cwd(cwd).env("RUST_LOG", "off").json();
   import_core3.default.info(`Deployed spell ${contractName} to address ${result.deployedTo}`);
   return CheckedAddress(result.deployedTo);
 }
