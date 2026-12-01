@@ -14,6 +14,6 @@ export async function deployContract({
     .cwd(cwd)
     .env('RUST_LOG', 'off')
     .json()
-  core.info(`Deployed spell ${contractName} to address ${result.deployedTo}`)
+  core.info(`Deployed ${contractName} to address ${result.deployedTo}`)
   return CheckedAddress(result.deployedTo)
 }

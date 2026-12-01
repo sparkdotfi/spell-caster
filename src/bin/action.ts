@@ -3,10 +3,9 @@ import core from '@actions/core'
 import github from '@actions/github'
 import { createCommentOrUpdate } from '@superactions/comment'
 import { CreateOrUpdateReponse } from '@superactions/comment/dist/github/types'
-import dedent from 'dedent'
-import { markdownTable } from 'markdown-table'
 import { buildActionDependencies } from '../buildDependencies'
 import { ForkAndExecuteSpellReturn, forkAndExecuteSpell } from '../forkAndExecuteSpell'
+import { prepareGithubComment } from '../periphery/reporter/prepareGithubComment'
 import { prepareSlackNotification } from '../periphery/reporter/prepareSlackNotification'
 import { findModifiedSpells } from '../spells/findModifiedSpells'
 import { isSupportedByTenderly } from '../spells/isSupportedByTenderly'
@@ -53,21 +52,13 @@ async function postGithubComment(
   results: ForkAndExecuteSpellReturn[],
   githubToken: string,
 ): Promise<CreateOrUpdateReponse> {
-  const now = new Date().toISOString()
-  const sha = getPrSha()
-  const table = [
-    ['Spell', 'App URL', 'RPC URL'],
-    ...results.map((result) => [result.spellName, `[🎇 App](${result.appUrl})`, `[🌎 RPC](${result.forkRpc})`]),
-  ]
-  const message = dedent`
-  ## Spell Caster
-  
-  Inspect the impact of spell execution on forked networks:
-
-  ${markdownTable(table)}
-
-  <sub>Deployed from ${sha} on ${now}</sub>
-  `
+  const { serverUrl, repo } = github.context
+  const message = prepareGithubComment({
+    results,
+    sha: getPrSha(),
+    repoUrl: `${serverUrl}/${repo.owner}/${repo.repo}`,
+    now: new Date(),
+  })
   return await createCommentOrUpdate({
     githubToken,
     message,

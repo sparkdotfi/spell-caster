@@ -24,7 +24,11 @@ async function main() {
   const config = getConfig(cliEnv, ensureAbsolutePath(rootPath))
 
   console.log(`Executing spell ${spellName}`)
-  const { forkRpc, appUrl } = await forkAndExecuteSpell(spellName, config)
+  const { forkRpc, appUrl, setupFilePath } = await forkAndExecuteSpell(spellName, config)
+
+  if (setupFilePath) {
+    console.log(`Applied setup: ${setupFilePath}`)
+  }
 
   console.log(`Fork Network RPC: ${forkRpc}`)
   console.log(`Spark App URL: ${appUrl}`)

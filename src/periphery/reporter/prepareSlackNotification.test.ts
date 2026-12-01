@@ -28,6 +28,7 @@ describe(prepareSlackNotification.name, () => {
         forkRpc: 'https://fork2.example.com',
         forkChainId: 1002,
         appUrl: 'https://app2.example.com',
+        setupFilePath: 'src/proposals/1/TestSpell2.setup.sol',
       },
     ]
 
@@ -41,7 +42,7 @@ describe(prepareSlackNotification.name, () => {
         templating.text('|'),
         templating.link('https://fork1.example.com', 'RPC URL'),
         templating.newLine,
-        templating.text('- TestSpell2 |'),
+        templating.text('- TestSpell2 (executed with setup) |'),
         templating.link('https://app2.example.com', 'App URL'),
         templating.text('|'),
         templating.link('https://fork2.example.com', 'RPC URL'),
