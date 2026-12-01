@@ -18,7 +18,7 @@ jobs:
 
       - run: bun install --frozen-lockfile
         env:
-          NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN_READ_ONLY }}
+          NPM_CONFIG_TOKEN: ${{ secrets.NPM_CONFIG_TOKEN }}
       - run: bun build:action
 
       - uses: ActionwareIO/branch-push-action@action

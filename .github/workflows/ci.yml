@@ -23,12 +23,9 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2.2.0
 
-      # bun reads ~/.npmrc; the private @sparkdotfi packages need the read-only token.
-      - name: Configure npm registry auth
-        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN_READ_ONLY}" > ~/.npmrc
-        env:
-          NPM_TOKEN_READ_ONLY: ${{ secrets.NPM_TOKEN_READ_ONLY }}
       - run: bun install --frozen-lockfile
+        env:
+          NPM_CONFIG_TOKEN: ${{ secrets.NPM_CONFIG_TOKEN }}
       - run: bun check
       - run: bun test
       - run: bun typecheck
